@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --len: 200px;
+            --begin: 2s;
+            --one: 5s;
+            --times: 3;
+            --end: 2s;
+        }
+        body {
+            background: #222;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        @keyframes begin {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes lol {
+            0% {
+                translate: 0;
+                rotate: 360deg;
+            }
+            15% {
+                translate: 0 var(--len);
+                rotate: 360deg;
+            }
+            25% {
+                translate: 0 var(--len);
+                rotate: 270deg;
+            }
+            40% {
+                translate: var(--len) var(--len);
+                rotate: 270deg;
+            }
+            50% {
+                translate: var(--len) var(--len);
+                rotate: 180deg;
+            }
+            65% {
+                translate: var(--len) 0;
+                rotate: 180deg;
+            }
+            75% {
+                translate: var(--len) 0;
+                rotate: 90deg;
+            }
+            90% {
+                translate: 0;
+                rotate: 90deg;
+            }
+            100% {
+                translate: 0;
+                rotate: 0deg;
+            }
+        }
+        @keyframes gld {
+            from {
+                background-color: cyan;
+                scale: 1;
+            }
+            to {
+                background-color: gold;
+                scale: 1.5;
+            }
+        }
+        div {
+            background-color: cyan;
+            position: relative;
+            bottom: calc(var(--len) / 2);
+            right: calc(var(--len) / 2);
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            animation: begin var(--begin), lol var(--one) var(--begin) var(--times), gld var(--end) calc(var(--begin) + (var(--one) * var(--times))) forwards;
+            animation-timing-function: ease-in-out;
+        }
+        #k1 { animation-delay: 0; }
+        #k2 { animation-delay: 0.2s; }
+        #k3 { animation-delay: 0.4s; }
+        </style>
+    </head>
+    <body>
+        <div></div>
+    </body>
+</html>
